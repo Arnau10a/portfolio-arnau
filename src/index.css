@@ -38,3 +38,28 @@ body,
   background-repeat: repeat;
   background-size: 200px 200px;
 }
+
+@keyframes eq-bar {
+  0%,
+  100% {
+    transform: scaleY(0.25);
+  }
+  50% {
+    transform: scaleY(1);
+  }
+}
+
+.eq-bar-1 {
+  transform-origin: bottom;
+  animation: eq-bar 0.65s ease-in-out infinite;
+}
+
+.eq-bar-2 {
+  transform-origin: bottom;
+  animation: eq-bar 0.5s ease-in-out 0.15s infinite;
+}
+
+.eq-bar-3 {
+  transform-origin: bottom;
+  animation: eq-bar 0.75s ease-in-out 0.3s infinite;
+}

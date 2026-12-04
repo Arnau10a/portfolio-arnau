@@ -1,5 +1,16 @@
 import React from 'react';
-import { ArrowLeft, ArrowUpRight, Asterisk, Box, Film, Mail, Shirt } from 'lucide-react';
+import {
+  ArrowLeft,
+  ArrowUpRight,
+  Asterisk,
+  Box,
+  Film,
+  Mail,
+  Music,
+  Shirt,
+  Sparkles,
+} from 'lucide-react';
+import { CreativeVideoPlayer } from '../components/creative/CreativeVideoPlayer';
 import { CONTACT } from '../data/portfolioData';
 
 interface CreativeLabProps {
@@ -9,8 +20,77 @@ interface CreativeLabProps {
 const CREATIVE_ROLES = [
   'VJ & Stage Visuals',
   '3D Motion & Tour Promos',
+  'Audio-Reactive Spotify Canvas',
   'Cover & Merch Art Direction',
   'Real-Time Shaders & WebGL',
+];
+
+const AUDIO_REACTIVE_RELEASES = [
+  {
+    artist: 'Evil Grimace',
+    track: "J'attends La Pluie",
+    badge: "Evil Grimace · J'attends La Pluie",
+    video: '/assets/creative/releases/evil_grimace_pluie_reel.mp4',
+    poster: '/assets/creative/releases/evil_grimace_pluie_reel.webp',
+  },
+  {
+    artist: 'SUMMIT (DE)',
+    track: 'YESTERDAY',
+    badge: 'SUMMIT (DE) · YESTERDAY',
+    video: '/assets/creative/releases/summit_yesterday_reel.mp4',
+    poster: '/assets/creative/releases/summit_yesterday_reel.webp',
+  },
+  {
+    artist: 'Remon Verhoeve',
+    track: 'Real Deal',
+    badge: 'Remon Verhoeve · Real Deal',
+    video: '/assets/creative/releases/remon_real_deal_canvas.mp4',
+    poster: '/assets/creative/releases/remon_real_deal_canvas.webp',
+  },
+  {
+    artist: 'FNCH',
+    track: 'Forever Was a Lie',
+    badge: 'FNCH · Forever Was a Lie',
+    video: '/assets/creative/releases/fnch_forever_canvas.mp4',
+    poster: '/assets/creative/releases/fnch_forever_canvas.webp',
+  },
+];
+
+const SEBVERA_DM525_PACK = [
+  {
+    title: 'This Is Techno · 12s Reel',
+    badge: 'This Is Techno · 12s Reel',
+    video: '/assets/creative/releases/sebvera_this_is_techno_reel.mp4',
+    poster: '/assets/creative/releases/sebvera_this_is_techno_reel.webp',
+    hasAudio: true,
+  },
+  {
+    title: 'CALL ME · 12s Reel',
+    badge: 'CALL ME · 12s Reel',
+    video: '/assets/creative/releases/sebvera_call_me_reel.mp4',
+    poster: '/assets/creative/releases/sebvera_call_me_reel.webp',
+    hasAudio: true,
+  },
+  {
+    title: 'DM525 · Spotify Canvas',
+    badge: 'DM525 · Spotify Canvas',
+    video: '/assets/creative/releases/sebvera_dm525_canvas.mp4',
+    poster: '/assets/creative/releases/sebvera_dm525_canvas.webp',
+    hasAudio: false,
+  },
+];
+
+const BIOMECH_RELIC_SERIES = [
+  {
+    label: 'Relic // 08 · Sculpture Study',
+    badge: 'Sculpture Study',
+    src: '/assets/creative/releases/biomech_relic_sculpture.webp',
+  },
+  {
+    label: 'Relic // 08 · Editorial Poster',
+    badge: 'Editorial Poster',
+    src: '/assets/creative/releases/biomech_relic_poster.webp',
+  },
 ];
 
 const LOGO_ALPHA_LOOPS = [
@@ -80,6 +160,281 @@ export const CreativeLab: React.FC<CreativeLabProps> = ({ onBackHome }) => {
         </div>
 
         <div className="mt-14 space-y-12">
+          {/* New Showcase 1: Audio-Reactive Release Visuals */}
+          <article className="rounded-[32px] bg-[#0C1016] p-7 text-white sm:p-11 md:p-14 lg:rounded-[48px]">
+            <div className="flex flex-col justify-between gap-5 md:flex-row md:items-end">
+              <div>
+                <span className="inline-flex items-center gap-1.5 text-xs font-medium uppercase tracking-[0.14em] text-white/50">
+                  <Music size={13} />
+                  <span>Audio-Reactive 3D · Spotify Canvas · Release Reels</span>
+                </span>
+                <h2
+                  className="mt-2 text-4xl font-medium tracking-[-0.03em] leading-[1.02] sm:text-6xl"
+                  style={{ fontFamily: 'var(--font-display)' }}
+                >
+                  <span className="text-white">Audio-Reactive </span>
+                  <span className="text-white/45">Release Visuals</span>
+                </h2>
+              </div>
+
+              <div className="flex flex-wrap gap-2">
+                {[
+                  'Blender 5.3 Cycles',
+                  'Audio Envelope Sync',
+                  'Spotify Canvas 9:16',
+                  'Sound-Synced Drops',
+                ].map((tag) => (
+                  <span
+                    key={tag}
+                    className="rounded-full bg-white/10 px-3.5 py-1.5 text-xs font-medium text-white/85"
+                  >
+                    {tag}
+                  </span>
+                ))}
+              </div>
+            </div>
+
+            <div className="mt-8 grid grid-cols-1 gap-4 sm:grid-cols-2 sm:gap-5 lg:grid-cols-4">
+              {AUDIO_REACTIVE_RELEASES.map((item) => (
+                <CreativeVideoPlayer
+                  key={item.badge}
+                  src={item.video}
+                  poster={item.poster}
+                  badge={item.badge}
+                  title={`${item.artist} — ${item.track}`}
+                  hasAudio
+                  variant="player"
+                  className="aspect-[9/16] rounded-2xl border border-white/10 sm:rounded-3xl"
+                />
+              ))}
+            </div>
+
+            <div className="mt-8 border-t border-white/15 pt-6 flex items-start gap-3.5">
+              <Asterisk
+                size={20}
+                strokeWidth={1.8}
+                className="mt-0.5 shrink-0 text-white/85"
+                aria-hidden="true"
+              />
+              <p className="max-w-3xl text-sm leading-relaxed text-white/80 sm:text-[15px]">
+                Python audio-envelope extraction driving Blender 5.3 Cycles OptiX
+                animations frame-by-frame for Evil Grimace (<em>J&apos;attends La Pluie</em>),
+                SUMMIT (DE) (<em>YESTERDAY</em>), Remon Verhoeve (<em>Real Deal</em>), and
+                FNCH (<em>Forever Was a Lie</em>). Unmute via the player controls to
+                hear the drop synchronization.
+              </p>
+            </div>
+          </article>
+
+          {/* New Showcase 2: SLVL — Designer Drugs (16:9 LED + 9:16 Warehouse Stage) */}
+          <article className="rounded-[32px] bg-[#161B22] p-7 text-white sm:p-11 md:p-14 lg:rounded-[48px]">
+            <div className="flex flex-col justify-between gap-5 md:flex-row md:items-end">
+              <div>
+                <span className="inline-flex items-center gap-1.5 text-xs font-medium uppercase tracking-[0.14em] text-white/50">
+                  <Film size={13} />
+                  <span>Mainstage LED · Audio-Reactive Capsule · Warehouse Simulation</span>
+                </span>
+                <h2
+                  className="mt-2 text-4xl font-medium tracking-[-0.03em] leading-[1.02] sm:text-6xl"
+                  style={{ fontFamily: 'var(--font-display)' }}
+                >
+                  <span className="text-white">SLVL </span>
+                  <span className="text-white/45">Designer Drugs</span>
+                </h2>
+              </div>
+
+              <div className="flex flex-wrap gap-2">
+                {[
+                  '16:9 Stage LED',
+                  'Audio-Reactive Physics',
+                  'Warehouse Stage Sim',
+                  'Cycles OptiX',
+                ].map((tag) => (
+                  <span
+                    key={tag}
+                    className="rounded-full bg-white/10 px-3.5 py-1.5 text-xs font-medium text-white/85"
+                  >
+                    {tag}
+                  </span>
+                ))}
+              </div>
+            </div>
+
+            <div className="mt-8 grid grid-cols-1 gap-5 lg:grid-cols-[19fr_6fr] lg:items-stretch">
+              <CreativeVideoPlayer
+                src="/assets/creative/releases/slvl_designer_drugs_led.mp4"
+                poster="/assets/creative/releases/slvl_designer_drugs_led.webp"
+                badge="Stage LED · 16:9 Audio Sync"
+                title="SLVL — Designer Drugs (16:9 Stage LED)"
+                hasAudio
+                variant="player"
+                className="aspect-video rounded-2xl border border-white/10 sm:rounded-3xl"
+              />
+
+              <div className="group relative aspect-[9/16] overflow-hidden rounded-2xl border border-white/10 bg-black sm:rounded-3xl">
+                <img
+                  src="/assets/creative/releases/slvl_warehouse_stage.webp"
+                  alt="SLVL Designer Drugs 3D industrial warehouse DJ stage simulation"
+                  loading="lazy"
+                  decoding="async"
+                  className="h-full w-full object-cover"
+                />
+                <span className="pointer-events-none absolute top-3 left-3 rounded-full bg-black/65 px-2.5 py-1 text-[10px] font-medium uppercase tracking-[0.14em] text-white/85 backdrop-blur-xs">
+                  Warehouse Stage · 9:16
+                </span>
+              </div>
+            </div>
+
+            <div className="mt-8 border-t border-white/15 pt-6 flex items-start gap-3.5">
+              <Asterisk
+                size={20}
+                strokeWidth={1.8}
+                className="mt-0.5 shrink-0 text-white/85"
+                aria-hidden="true"
+              />
+              <p className="max-w-3xl text-sm leading-relaxed text-white/80 sm:text-[15px]">
+                23.5-second audio-reactive LED visual (&ldquo;Overload Capsule&rdquo;) built
+                from scratch in Blender 5.3 Cycles, shattering crimson-chrome geometry
+                on the drop and pre-visualized inside a full 3D industrial warehouse DJ
+                stage.
+              </p>
+            </div>
+          </article>
+
+          {/* New Showcase 3: SEBVERA — DM525 Release Pack */}
+          <article className="rounded-[32px] bg-[#0C1016] p-7 text-white sm:p-11 md:p-14 lg:rounded-[48px]">
+            <div className="flex flex-col justify-between gap-5 md:flex-row md:items-end">
+              <div>
+                <span className="inline-flex items-center gap-1.5 text-xs font-medium uppercase tracking-[0.14em] text-white/50">
+                  <Music size={13} />
+                  <span>Dolma Records · 160 BPM EP Pack · Multi-Track System</span>
+                </span>
+                <h2
+                  className="mt-2 text-4xl font-medium tracking-[-0.03em] leading-[1.02] sm:text-6xl"
+                  style={{ fontFamily: 'var(--font-display)' }}
+                >
+                  <span className="text-white">SEBVERA </span>
+                  <span className="text-white/45">DM525 Release Pack</span>
+                </h2>
+              </div>
+
+              <div className="flex flex-wrap gap-2">
+                {[
+                  'Dolma Records',
+                  '160 BPM Sync',
+                  '2x 9:16 Reels',
+                  'Seamless Spotify Canvas',
+                ].map((tag) => (
+                  <span
+                    key={tag}
+                    className="rounded-full bg-white/10 px-3.5 py-1.5 text-xs font-medium text-white/85"
+                  >
+                    {tag}
+                  </span>
+                ))}
+              </div>
+            </div>
+
+            <div className="mt-8 grid grid-cols-1 gap-4 sm:grid-cols-3 sm:gap-5">
+              {SEBVERA_DM525_PACK.map((item) => (
+                <CreativeVideoPlayer
+                  key={item.title}
+                  src={item.video}
+                  poster={item.poster}
+                  badge={item.badge}
+                  title={`SEBVERA — ${item.title}`}
+                  hasAudio={item.hasAudio}
+                  variant={item.hasAudio ? 'player' : 'ambient'}
+                  className="aspect-[9/16] rounded-2xl border border-white/10 sm:rounded-3xl"
+                />
+              ))}
+            </div>
+
+            <div className="mt-8 border-t border-white/15 pt-6 flex items-start gap-3.5">
+              <Asterisk
+                size={20}
+                strokeWidth={1.8}
+                className="mt-0.5 shrink-0 text-white/85"
+                aria-hidden="true"
+              />
+              <p className="max-w-3xl text-sm leading-relaxed text-white/80 sm:text-[15px]">
+                Companion 3D worlds built for SEBVERA&apos;s DM525 EP on Dolma Records:
+                faceted obsidian prism monolith (<em>This Is Techno</em>), dual parabolic
+                transmission dishes &amp; 24-bar equalizer hex tunnel (<em>CALL ME</em>), and a
+                text-free 6-second 16-beat Spotify Canvas loop.
+              </p>
+            </div>
+          </article>
+
+          {/* New Showcase 4: Relic // 08 — Biomech Dichroic Core */}
+          <article className="rounded-[32px] bg-[#161B22] p-7 text-white sm:p-11 md:p-14 lg:rounded-[48px]">
+            <div className="flex flex-col justify-between gap-5 md:flex-row md:items-end">
+              <div>
+                <span className="inline-flex items-center gap-1.5 text-xs font-medium uppercase tracking-[0.14em] text-white/50">
+                  <Sparkles size={13} />
+                  <span>3D Sculpture · Key Art · Dichroic Glass &amp; Liquid Chrome</span>
+                </span>
+                <h2
+                  className="mt-2 text-4xl font-medium tracking-[-0.03em] leading-[1.02] sm:text-6xl"
+                  style={{ fontFamily: 'var(--font-display)' }}
+                >
+                  <span className="text-white">Relic // 08 </span>
+                  <span className="text-white/45">Biomech Core</span>
+                </h2>
+              </div>
+
+              <div className="flex flex-wrap gap-2">
+                {[
+                  'Liquid Chrome Cage',
+                  'Dichroic Crystal Core',
+                  '4:5 Key Art',
+                  'Blender Cycles',
+                ].map((tag) => (
+                  <span
+                    key={tag}
+                    className="rounded-full bg-white/10 px-3.5 py-1.5 text-xs font-medium text-white/85"
+                  >
+                    {tag}
+                  </span>
+                ))}
+              </div>
+            </div>
+
+            <div className="mt-8 grid grid-cols-1 gap-5 sm:grid-cols-2">
+              {BIOMECH_RELIC_SERIES.map((item) => (
+                <div
+                  key={item.label}
+                  className="group relative aspect-[4/5] overflow-hidden rounded-2xl border border-white/10 bg-black sm:rounded-3xl"
+                >
+                  <img
+                    src={item.src}
+                    alt={item.label}
+                    loading="lazy"
+                    decoding="async"
+                    className="h-full w-full object-cover transition-transform duration-500 hover:scale-[1.02]"
+                  />
+                  <span className="pointer-events-none absolute top-3 left-3 rounded-full bg-black/65 px-2.5 py-1 text-[10px] font-medium uppercase tracking-[0.14em] text-white/85 backdrop-blur-xs">
+                    {item.badge}
+                  </span>
+                </div>
+              ))}
+            </div>
+
+            <div className="mt-8 border-t border-white/15 pt-6 flex items-start gap-3.5">
+              <Asterisk
+                size={20}
+                strokeWidth={1.8}
+                className="mt-0.5 shrink-0 text-white/85"
+                aria-hidden="true"
+              />
+              <p className="max-w-3xl text-sm leading-relaxed text-white/80 sm:text-[15px]">
+                Sculptural 4:5 key art piece combining a biomorphic liquid-chrome cage,
+                faceted cobalt dichroic core, and orbital rings rendered in Cycles for
+                cover art and print editions.
+              </p>
+            </div>
+          </article>
+
           {/* Showcase 1: Club Stage LED & Liquid Prism (9:16 Cycles + Real Blender Viewport) */}
           <article className="rounded-[32px] bg-[#0C1016] p-7 text-white sm:p-11 md:p-14 lg:rounded-[48px]">
             <div className="flex flex-col justify-between gap-5 md:flex-row md:items-end">
@@ -115,67 +470,41 @@ export const CreativeLab: React.FC<CreativeLabProps> = ({ onBackHome }) => {
             </div>
 
             <div className="mt-8 grid grid-cols-2 gap-4 sm:gap-5 lg:grid-cols-4">
-              <div className="group relative aspect-[9/16] overflow-hidden rounded-2xl border border-white/10 bg-black sm:rounded-3xl">
-                <video
-                  src="/assets/creative/stage/club_led_booth_9x16.mp4"
-                  poster="/assets/creative/stage/club_led_booth_9x16.webp"
-                  autoPlay
-                  loop
-                  muted
-                  playsInline
-                  controls
-                  className="h-full w-full object-cover"
-                />
-                <span className="pointer-events-none absolute top-3 left-3 rounded-full bg-black/65 px-2.5 py-1 text-[10px] font-medium uppercase tracking-[0.14em] text-white/85 backdrop-blur-xs">
-                  Stage LED · Final
-                </span>
-              </div>
+              <CreativeVideoPlayer
+                src="/assets/creative/stage/club_led_booth_9x16.mp4"
+                poster="/assets/creative/stage/club_led_booth_9x16.webp"
+                badge="Stage LED · Final"
+                title="Club Stage LED Booth — Final Render"
+                variant="player"
+                className="aspect-[9/16] rounded-2xl border border-white/10 sm:rounded-3xl"
+              />
 
-              <div className="group relative aspect-[9/16] overflow-hidden rounded-2xl border border-white/10 bg-black sm:rounded-3xl">
-                <video
-                  src="/assets/creative/stage/club_led_booth_blender_9x16_solid.mp4"
-                  poster="/assets/creative/stage/club_led_booth_blender_9x16_solid.webp"
-                  autoPlay
-                  loop
-                  muted
-                  playsInline
-                  className="h-full w-full object-cover"
-                />
-                <span className="pointer-events-none absolute top-3 left-3 rounded-full bg-black/65 px-2.5 py-1 text-[10px] font-medium uppercase tracking-[0.14em] text-white/85 backdrop-blur-xs">
-                  Blender · Solid
-                </span>
-              </div>
+              <CreativeVideoPlayer
+                src="/assets/creative/stage/club_led_booth_blender_9x16_solid.mp4"
+                poster="/assets/creative/stage/club_led_booth_blender_9x16_solid.webp"
+                badge="Blender · Solid"
+                title="Club Stage LED Booth — Blender Solid Viewport"
+                variant="ambient"
+                className="aspect-[9/16] rounded-2xl border border-white/10 sm:rounded-3xl"
+              />
 
-              <div className="group relative aspect-[9/16] overflow-hidden rounded-2xl border border-white/10 bg-black sm:rounded-3xl">
-                <video
-                  src="/assets/creative/stage/bolt_liquid_prism_9x16.mp4"
-                  poster="/assets/creative/stage/bolt_liquid_prism_9x16.webp"
-                  autoPlay
-                  loop
-                  muted
-                  playsInline
-                  controls
-                  className="h-full w-full object-cover"
-                />
-                <span className="pointer-events-none absolute top-3 left-3 rounded-full bg-black/65 px-2.5 py-1 text-[10px] font-medium uppercase tracking-[0.14em] text-white/85 backdrop-blur-xs">
-                  Liquid Prism · Final
-                </span>
-              </div>
+              <CreativeVideoPlayer
+                src="/assets/creative/stage/bolt_liquid_prism_9x16.mp4"
+                poster="/assets/creative/stage/bolt_liquid_prism_9x16.webp"
+                badge="Liquid Prism · Final"
+                title="Liquid Prism — Final Cycles Render"
+                variant="player"
+                className="aspect-[9/16] rounded-2xl border border-white/10 sm:rounded-3xl"
+              />
 
-              <div className="group relative aspect-[9/16] overflow-hidden rounded-2xl border border-white/10 bg-black sm:rounded-3xl">
-                <video
-                  src="/assets/creative/stage/bolt_liquid_prism_blender_9x16_material.mp4"
-                  poster="/assets/creative/stage/bolt_liquid_prism_blender_9x16_material.webp"
-                  autoPlay
-                  loop
-                  muted
-                  playsInline
-                  className="h-full w-full object-cover"
-                />
-                <span className="pointer-events-none absolute top-3 left-3 rounded-full bg-black/65 px-2.5 py-1 text-[10px] font-medium uppercase tracking-[0.14em] text-white/85 backdrop-blur-xs">
-                  Blender · Material
-                </span>
-              </div>
+              <CreativeVideoPlayer
+                src="/assets/creative/stage/bolt_liquid_prism_blender_9x16_material.mp4"
+                poster="/assets/creative/stage/bolt_liquid_prism_blender_9x16_material.webp"
+                badge="Blender · Material"
+                title="Liquid Prism — Blender Material Preview"
+                variant="ambient"
+                className="aspect-[9/16] rounded-2xl border border-white/10 sm:rounded-3xl"
+              />
             </div>
 
             <div className="mt-8 border-t border-white/15 pt-6 flex items-start gap-3.5">
@@ -228,37 +557,23 @@ export const CreativeLab: React.FC<CreativeLabProps> = ({ onBackHome }) => {
             </div>
 
             <div className="mt-8 grid grid-cols-1 gap-5 lg:grid-cols-[9fr_24fr] lg:items-stretch">
-              <div className="group relative aspect-[9/16] overflow-hidden rounded-2xl border border-white/10 bg-black sm:rounded-3xl">
-                <video
-                  src="/assets/creative/stage/kronik_oil_slick_9x16.mp4"
-                  poster="/assets/creative/stage/kronik_oil_slick_9x16.webp"
-                  autoPlay
-                  loop
-                  muted
-                  playsInline
-                  controls
-                  className="h-full w-full object-cover"
-                />
-                <span className="pointer-events-none absolute top-3 left-3 rounded-full bg-black/65 px-2.5 py-1 text-[10px] font-medium uppercase tracking-[0.14em] text-white/85 backdrop-blur-xs">
-                  Oil-Slick · Final
-                </span>
-              </div>
+              <CreativeVideoPlayer
+                src="/assets/creative/stage/kronik_oil_slick_9x16.mp4"
+                poster="/assets/creative/stage/kronik_oil_slick_9x16.webp"
+                badge="Oil-Slick · Final"
+                title="KRONIK — Oil-Slick Techno Sigil"
+                variant="player"
+                className="aspect-[9/16] rounded-2xl border border-white/10 sm:rounded-3xl"
+              />
 
-              <div className="group relative aspect-video lg:aspect-auto overflow-hidden rounded-2xl border border-white/10 bg-black sm:rounded-3xl">
-                <video
-                  src="/assets/creative/stage/kronik_oil_slick_blender_wireframe.mp4"
-                  poster="/assets/creative/stage/kronik_oil_slick_blender_wireframe.webp"
-                  autoPlay
-                  loop
-                  muted
-                  playsInline
-                  controls
-                  className="h-full w-full object-cover"
-                />
-                <span className="pointer-events-none absolute top-3 left-3 rounded-full bg-black/65 px-2.5 py-1 text-[10px] font-medium uppercase tracking-[0.14em] text-white/85 backdrop-blur-xs">
-                  Blender 5.3 · Wireframe Layout
-                </span>
-              </div>
+              <CreativeVideoPlayer
+                src="/assets/creative/stage/kronik_oil_slick_blender_wireframe.mp4"
+                poster="/assets/creative/stage/kronik_oil_slick_blender_wireframe.webp"
+                badge="Blender 5.3 · Wireframe Layout"
+                title="KRONIK — Blender 5.3 Wireframe Layout"
+                variant="player"
+                className="aspect-video lg:aspect-auto rounded-2xl border border-white/10 sm:rounded-3xl"
+              />
             </div>
 
             <div className="mt-8 border-t border-white/15 pt-6 flex items-start gap-3.5">
@@ -313,30 +628,23 @@ export const CreativeLab: React.FC<CreativeLabProps> = ({ onBackHome }) => {
 
             {/* 9fr : 9fr : 16fr aligns two 9:16 vertical frames and one 1:1 square frame to identical height */}
             <div className="mt-8 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-[9fr_9fr_16fr] lg:items-stretch">
-              <div className="aspect-[9/16] overflow-hidden rounded-2xl border border-white/10 bg-black sm:rounded-3xl">
-                <video
-                  src="/assets/creative/chrome_star_cv_breakdown.mp4"
-                  poster="/assets/creative/chrome_star_poster.webp"
-                  autoPlay
-                  loop
-                  muted
-                  playsInline
-                  controls
-                  className="h-full w-full object-cover"
-                />
-              </div>
+              <CreativeVideoPlayer
+                src="/assets/creative/chrome_star_cv_breakdown.mp4"
+                poster="/assets/creative/chrome_star_poster.webp"
+                badge="Process Breakdown"
+                title="Chrome Star Spiral — Process Breakdown"
+                variant="player"
+                className="aspect-[9/16] rounded-2xl border border-white/10 sm:rounded-3xl"
+              />
 
-              <div className="aspect-[9/16] overflow-hidden rounded-2xl border border-white/10 bg-black sm:rounded-3xl">
-                <video
-                  src="/assets/creative/chrome_star_5s_loop_lorem.mp4"
-                  poster="/assets/creative/chrome_star_poster.webp"
-                  autoPlay
-                  loop
-                  muted
-                  playsInline
-                  className="h-full w-full object-cover"
-                />
-              </div>
+              <CreativeVideoPlayer
+                src="/assets/creative/chrome_star_5s_loop_lorem.mp4"
+                poster="/assets/creative/chrome_star_poster.webp"
+                badge="5s Loop"
+                title="Chrome Star Spiral — 5s Loop"
+                variant="ambient"
+                className="aspect-[9/16] rounded-2xl border border-white/10 sm:rounded-3xl"
+              />
 
               <div className="aspect-square overflow-hidden rounded-2xl border border-white/10 bg-black/30 sm:col-span-2 sm:rounded-3xl lg:col-span-1">
                 <img
@@ -400,17 +708,14 @@ export const CreativeLab: React.FC<CreativeLabProps> = ({ onBackHome }) => {
             </div>
 
             <div className="mt-8 grid grid-cols-2 gap-4 sm:gap-5 lg:grid-cols-4">
-              <div className="aspect-[6/7] overflow-hidden rounded-2xl border border-white/10 bg-black sm:rounded-3xl">
-                <video
-                  src="/assets/creative/merch/wind-loop.mp4"
-                  poster="/assets/creative/merch/back.webp"
-                  autoPlay
-                  loop
-                  muted
-                  playsInline
-                  className="h-full w-full object-cover"
-                />
-              </div>
+              <CreativeVideoPlayer
+                src="/assets/creative/merch/wind-loop.mp4"
+                poster="/assets/creative/merch/back.webp"
+                badge="Cloth Sim · Loop"
+                title="NOT HOUSE CLUB — 3D Cloth Wind Loop"
+                variant="ambient"
+                className="aspect-[6/7] rounded-2xl border border-white/10 sm:rounded-3xl"
+              />
 
               <div className="aspect-[6/7] overflow-hidden rounded-2xl border border-white/10 bg-black/25 sm:rounded-3xl">
                 <img
@@ -491,37 +796,27 @@ export const CreativeLab: React.FC<CreativeLabProps> = ({ onBackHome }) => {
             </div>
 
             <div className="mt-8 space-y-5">
-              <div className="overflow-hidden rounded-2xl border border-white/10 bg-black sm:rounded-3xl">
-                <video
-                  src="/assets/creative/logos/logos_showreel.mp4"
-                  autoPlay
-                  loop
-                  muted
-                  playsInline
-                  controls
-                  className="aspect-video w-full object-cover"
-                />
-              </div>
+              <CreativeVideoPlayer
+                src="/assets/creative/logos/logos_showreel.mp4"
+                badge="Process Showreel"
+                title="3D Logo Systems — Process Showreel"
+                variant="player"
+                className="aspect-video w-full rounded-2xl border border-white/10 sm:rounded-3xl"
+              />
 
               <div className="grid grid-cols-2 gap-4 sm:gap-5 lg:grid-cols-4">
                 {LOGO_ALPHA_LOOPS.map((logo) => (
-                  <div
+                  <CreativeVideoPlayer
                     key={logo.name}
-                    className="group relative aspect-[4/5] overflow-hidden rounded-2xl border border-white/10 bg-[#0C1016] sm:rounded-3xl"
-                  >
-                    <video
-                      src={logo.video}
-                      poster={logo.poster}
-                      autoPlay
-                      loop
-                      muted
-                      playsInline
-                      className="h-full w-full object-contain p-2 transition-transform duration-500 group-hover:scale-[1.03]"
-                    />
-                    <span className="pointer-events-none absolute bottom-3 left-3 rounded-full bg-black/60 px-2.5 py-1 text-[10px] font-medium uppercase tracking-[0.14em] text-white/80 backdrop-blur-xs">
-                      {logo.name}
-                    </span>
-                  </div>
+                    src={logo.video}
+                    poster={logo.poster}
+                    bottomBadge={logo.name}
+                    title={`${logo.name} — 3D Alpha Loop`}
+                    variant="ambient"
+                    fit="contain"
+                    className="aspect-[4/5] rounded-2xl border border-white/10 !bg-[#0C1016] sm:rounded-3xl"
+                    videoClassName="p-2 transition-transform duration-500 group-hover:scale-[1.03]"
+                  />
                 ))}
               </div>
             </div>
