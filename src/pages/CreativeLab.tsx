@@ -160,6 +160,76 @@ export const CreativeLab: React.FC<CreativeLabProps> = ({ onBackHome }) => {
         </div>
 
         <div className="mt-14 space-y-12">
+          {/* Customizable DJ & Festival 3D Promo Templates */}
+          <article className="rounded-[32px] bg-[#161B22] p-7 text-white sm:p-11 md:p-14 lg:rounded-[48px]">
+            <div className="flex flex-col justify-between gap-5 md:flex-row md:items-end">
+              <div>
+                <span className="inline-flex items-center gap-1.5 text-xs font-medium uppercase tracking-[0.14em] text-white/50">
+                  <Sparkles size={13} />
+                  <span>Customizable 3D Templates · Lineup Announcements · Artist Reels</span>
+                </span>
+                <h2
+                  className="mt-2 text-4xl font-medium tracking-[-0.03em] leading-[1.02] sm:text-6xl"
+                  style={{ fontFamily: 'var(--font-display)' }}
+                >
+                  <span className="text-white">DJ &amp; Festival </span>
+                  <span className="text-white/45">Promo Templates</span>
+                </h2>
+              </div>
+
+              <div className="flex flex-wrap gap-2">
+                {[
+                  'Blender 5.3 Geometry Nodes',
+                  'Liquid Mercury Morph',
+                  '4:5 Feed & 9:16 Reels',
+                  'Parametric CLI Pipeline',
+                ].map((tag) => (
+                  <span
+                    key={tag}
+                    className="rounded-full bg-white/10 px-3.5 py-1.5 text-xs font-medium text-white/85"
+                  >
+                    {tag}
+                  </span>
+                ))}
+              </div>
+            </div>
+
+            <div className="mt-8 grid grid-cols-1 gap-5 lg:grid-cols-[64fr_45fr] lg:items-stretch">
+              <CreativeVideoPlayer
+                src="/assets/creative/templates/festival_lineup_template_4x5.mp4"
+                poster="/assets/creative/templates/festival_lineup_template_4x5.webp"
+                badge="Festival Lineup · 4:5 Feed"
+                title="Festival Lineup Template (4:5 Liquid Chrome)"
+                variant="player"
+                className="aspect-[4/5] rounded-2xl border border-white/10 sm:rounded-3xl"
+              />
+
+              <CreativeVideoPlayer
+                src="/assets/creative/templates/solo_dj_mercury_morph_9x16.mp4"
+                poster="/assets/creative/templates/solo_dj_mercury_morph_9x16.webp"
+                badge="Solo DJ Morph · 9:16 Loop"
+                title="Solo DJ Mercury Morph (9:16 Label-to-Artist)"
+                variant="player"
+                className="aspect-[9/16] rounded-2xl border border-white/10 sm:rounded-3xl"
+              />
+            </div>
+
+            <div className="mt-8 border-t border-white/15 pt-6 flex items-start gap-3.5">
+              <Asterisk
+                size={20}
+                strokeWidth={1.8}
+                className="mt-0.5 shrink-0 text-white/85"
+                aria-hidden="true"
+              />
+              <p className="max-w-3xl text-sm leading-relaxed text-white/80 sm:text-[15px]">
+                Parametric Blender 5.3 Geometry Nodes templates rendered in Cycles OptiX for
+                rapid event and artist announcements. Includes a 4:5 festival lineup reveal
+                and a seamless 9:16 liquid-mercury morph transitioning from a label emblem
+                into 3D artist typography under an industrial warehouse HDRI.
+              </p>
+            </div>
+          </article>
+
           {/* New Showcase 1: Audio-Reactive Release Visuals */}
           <article className="rounded-[32px] bg-[#0C1016] p-7 text-white sm:p-11 md:p-14 lg:rounded-[48px]">
             <div className="flex flex-col justify-between gap-5 md:flex-row md:items-end">
