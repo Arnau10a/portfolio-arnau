@@ -1,6 +1,18 @@
 import React, { useCallback, useEffect, useId, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
-import { Maximize2, Pause, Play, Volume2, VolumeX, X } from 'lucide-react';
+import {
+  Check,
+  Maximize2,
+  Pause,
+  Play,
+  Repeat,
+  Shuffle,
+  SkipBack,
+  SkipForward,
+  Volume2,
+  VolumeX,
+  X,
+} from 'lucide-react';
 
 const UNMUTE_EVENT = 'creative-video-unmute';
 
@@ -10,6 +22,11 @@ interface CreativeVideoPlayerProps {
   title?: string;
   badge?: string;
   bottomBadge?: string;
+  spotifyHud?: {
+    artist: string;
+    track: string;
+  };
+  hideBottomDock?: boolean;
   hasAudio?: boolean;
   variant?: 'player' | 'ambient';
   fit?: 'cover' | 'contain';
@@ -31,6 +48,8 @@ export const CreativeVideoPlayer: React.FC<CreativeVideoPlayerProps> = ({
   title,
   badge,
   bottomBadge,
+  spotifyHud,
+  hideBottomDock = false,
   hasAudio = false,
   variant = 'player',
   fit = 'cover',
@@ -522,6 +541,61 @@ export const CreativeVideoPlayer: React.FC<CreativeVideoPlayerProps> = ({
           </div>
         )}
 
+        {/* Spotify Canvas Now-Playing HUD overlay */}
+        {spotifyHud && (
+          <div
+            aria-hidden="true"
+            className={`pointer-events-none absolute inset-x-0 bottom-0 z-10 bg-gradient-to-t from-black/90 via-black/55 to-transparent px-3.5 pt-14 pb-3 text-white transition-opacity duration-200 ${
+              variant === 'player' && !hideBottomDock
+                ? dockVisible
+                  ? 'opacity-0'
+                  : 'opacity-100 group-hover:opacity-0 group-focus-within:opacity-0'
+                : 'opacity-100'
+            }`}
+          >
+            <div className="flex items-center justify-between gap-2">
+              <div className="min-w-0">
+                <p className="truncate text-[13px] font-semibold leading-tight tracking-tight text-white">
+                  {spotifyHud.track}
+                </p>
+                <p className="mt-0.5 truncate text-[11px] font-normal text-white/70">
+                  {spotifyHud.artist}
+                </p>
+              </div>
+              <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-[#1ED760] text-[#0C1016]">
+                <Check size={12} strokeWidth={3} />
+              </span>
+            </div>
+
+            <div className="mt-2.5">
+              <div className="h-[3px] w-full overflow-hidden rounded-full bg-white/25">
+                <div
+                  className="h-full rounded-full bg-white transition-[width] duration-150"
+                  style={{ width: `${Math.max(12, progressPct)}%` }}
+                />
+              </div>
+              <div className="mt-1 flex justify-between text-[9px] font-medium tabular-nums text-white/60">
+                <span>{formatTime(currentTime)}</span>
+                <span>{duration > 0 ? formatTime(duration) : '0:08'}</span>
+              </div>
+            </div>
+
+            <div className="mt-1.5 flex items-center justify-between text-white/85">
+              <Shuffle size={12} className="text-[#1ED760]" />
+              <SkipBack size={14} className="fill-white/85" />
+              <span className="flex h-8 w-8 items-center justify-center rounded-full bg-white text-[#0C1016] shadow-sm">
+                {isPlaying ? (
+                  <Pause size={13} className="fill-[#0C1016]" />
+                ) : (
+                  <Play size={13} className="translate-x-[0.5px] fill-[#0C1016]" />
+                )}
+              </span>
+              <SkipForward size={14} className="fill-white/85" />
+              <Repeat size={12} className="text-white/65" />
+            </div>
+          </div>
+        )}
+
         {/* Bottom-left badge (for 3D alpha logo cards) */}
         {bottomBadge && (
           <span className="pointer-events-none absolute bottom-3 left-3 z-10 max-w-[calc(100%-1.5rem)] truncate rounded-full border border-white/10 bg-black/60 px-2.5 py-1 text-[10px] font-medium uppercase tracking-[0.14em] text-white/85 backdrop-blur-md">
@@ -543,7 +617,7 @@ export const CreativeVideoPlayer: React.FC<CreativeVideoPlayerProps> = ({
         )}
 
         {/* Full floating glass control dock for variant="player" */}
-        {variant === 'player' && (
+        {variant === 'player' && !hideBottomDock && (
           <>
             {/* Minimal hairline progress bar visible in idle state */}
             <div

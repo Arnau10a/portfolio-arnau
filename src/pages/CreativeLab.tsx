@@ -1,9 +1,11 @@
-import React from 'react';
+import React, { useRef, useState } from 'react';
 import {
   ArrowLeft,
   ArrowUpRight,
   Asterisk,
   Box,
+  ChevronLeft,
+  ChevronRight,
   Film,
   Mail,
   Music,
@@ -27,11 +29,44 @@ const CREATIVE_ROLES = [
 
 const AUDIO_REACTIVE_RELEASES = [
   {
+    artist: 'César Almena',
+    track: 'Shake the Party',
+    badge: 'César Almena · Shake the Party',
+    video: '/assets/creative/releases/cesar_almena_shake_the_party_reel.mp4',
+    poster: '/assets/creative/releases/cesar_almena_shake_the_party_reel.webp',
+    hasAudio: true,
+  },
+  {
+    artist: 'USH',
+    track: 'Azkaban',
+    badge: 'USH · Azkaban',
+    video: '/assets/creative/releases/ush_azkaban_reel.mp4',
+    poster: '/assets/creative/releases/ush_azkaban_reel.webp',
+    hasAudio: true,
+  },
+  {
+    artist: 'Bárbara Lago',
+    track: 'Too Fast For Love',
+    badge: 'Bárbara Lago · Too Fast For Love',
+    video: '/assets/creative/releases/barbara_lago_too_fast_reel.mp4',
+    poster: '/assets/creative/releases/barbara_lago_too_fast_reel.webp',
+    hasAudio: true,
+  },
+  {
+    artist: 'David Meiser',
+    track: '3D Helmet Loop',
+    badge: 'David Meiser · 3D Helmet Loop',
+    video: '/assets/creative/releases/david_meiser_helmet_canvas.mp4',
+    poster: '/assets/creative/releases/david_meiser_helmet_canvas.webp',
+    hasAudio: false,
+  },
+  {
     artist: 'Evil Grimace',
     track: "J'attends La Pluie",
     badge: "Evil Grimace · J'attends La Pluie",
     video: '/assets/creative/releases/evil_grimace_pluie_reel.mp4',
     poster: '/assets/creative/releases/evil_grimace_pluie_reel.webp',
+    hasAudio: true,
   },
   {
     artist: 'SUMMIT (DE)',
@@ -39,6 +74,7 @@ const AUDIO_REACTIVE_RELEASES = [
     badge: 'SUMMIT (DE) · YESTERDAY',
     video: '/assets/creative/releases/summit_yesterday_reel.mp4',
     poster: '/assets/creative/releases/summit_yesterday_reel.webp',
+    hasAudio: true,
   },
   {
     artist: 'Remon Verhoeve',
@@ -46,6 +82,7 @@ const AUDIO_REACTIVE_RELEASES = [
     badge: 'Remon Verhoeve · Real Deal',
     video: '/assets/creative/releases/remon_real_deal_canvas.mp4',
     poster: '/assets/creative/releases/remon_real_deal_canvas.webp',
+    hasAudio: true,
   },
   {
     artist: 'FNCH',
@@ -53,6 +90,7 @@ const AUDIO_REACTIVE_RELEASES = [
     badge: 'FNCH · Forever Was a Lie',
     video: '/assets/creative/releases/fnch_forever_canvas.mp4',
     poster: '/assets/creative/releases/fnch_forever_canvas.webp',
+    hasAudio: true,
   },
 ];
 
@@ -123,6 +161,35 @@ const FLORA_SERIES = [
 ];
 
 export const CreativeLab: React.FC<CreativeLabProps> = ({ onBackHome }) => {
+  const releasesSliderRef = useRef<HTMLDivElement>(null);
+  const [canScrollPrev, setCanScrollPrev] = useState(false);
+  const [canScrollNext, setCanScrollNext] = useState(true);
+  const [sliderProgress, setSliderProgress] = useState(0);
+
+  const updateSliderButtons = () => {
+    const el = releasesSliderRef.current;
+    if (!el) return;
+    const maxScroll = Math.max(el.scrollWidth - el.clientWidth, 1);
+    setCanScrollPrev(el.scrollLeft > 8);
+    setCanScrollNext(el.scrollLeft + el.clientWidth < el.scrollWidth - 8);
+    setSliderProgress(Math.min(1, Math.max(0, el.scrollLeft / maxScroll)));
+  };
+
+  const scrollReleases = (direction: -1 | 1) => {
+    const el = releasesSliderRef.current;
+    if (!el) return;
+    const step = Math.max(el.clientWidth * 0.72, 280);
+    el.scrollBy({ left: direction * step, behavior: 'smooth' });
+  };
+
+  const scrollToPage = (pageIndex: number, totalPages: number) => {
+    const el = releasesSliderRef.current;
+    if (!el) return;
+    const maxScroll = el.scrollWidth - el.clientWidth;
+    const target = totalPages <= 1 ? 0 : (maxScroll * pageIndex) / (totalPages - 1);
+    el.scrollTo({ left: target, behavior: 'smooth' });
+  };
+
   return (
     <div className="min-h-screen bg-[#F3F5F6] text-[#0C1016]">
       <div className="mx-auto max-w-[1440px] px-5 pt-28 pb-20 sm:px-10 sm:pt-36 md:px-14">
@@ -194,14 +261,14 @@ export const CreativeLab: React.FC<CreativeLabProps> = ({ onBackHome }) => {
               </div>
             </div>
 
-            <div className="mt-8 grid grid-cols-1 gap-5 lg:grid-cols-[64fr_45fr] lg:items-stretch">
+            <div className="mt-8 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-[64fr_45fr_45fr] lg:items-stretch">
               <CreativeVideoPlayer
                 src="/assets/creative/templates/festival_lineup_template_4x5.mp4"
                 poster="/assets/creative/templates/festival_lineup_template_4x5.webp"
                 badge="Festival Lineup · 4:5 Feed"
                 title="Festival Lineup Template (4:5 Liquid Chrome)"
                 variant="player"
-                className="aspect-[4/5] rounded-2xl border border-white/10 sm:rounded-3xl"
+                className="aspect-[4/5] rounded-2xl border border-white/10 sm:rounded-3xl sm:col-span-2 lg:col-span-1"
               />
 
               <CreativeVideoPlayer
@@ -210,6 +277,15 @@ export const CreativeLab: React.FC<CreativeLabProps> = ({ onBackHome }) => {
                 badge="Solo DJ Morph · 9:16 Loop"
                 title="Solo DJ Mercury Morph (9:16 Label-to-Artist)"
                 variant="player"
+                className="aspect-[9/16] rounded-2xl border border-white/10 sm:rounded-3xl"
+              />
+
+              <CreativeVideoPlayer
+                src="/assets/creative/releases/saltarus_alignment_canvas.mp4"
+                poster="/assets/creative/releases/saltarus_alignment_canvas.webp"
+                badge="Saltarus · 9:16 Alignment"
+                title="Saltarus — Alignment (9:16 DJ Promo Template)"
+                variant="ambient"
                 className="aspect-[9/16] rounded-2xl border border-white/10 sm:rounded-3xl"
               />
             </div>
@@ -264,19 +340,85 @@ export const CreativeLab: React.FC<CreativeLabProps> = ({ onBackHome }) => {
               </div>
             </div>
 
-            <div className="mt-8 grid grid-cols-1 gap-4 sm:grid-cols-2 sm:gap-5 lg:grid-cols-4">
-              {AUDIO_REACTIVE_RELEASES.map((item) => (
-                <CreativeVideoPlayer
-                  key={item.badge}
-                  src={item.video}
-                  poster={item.poster}
-                  badge={item.badge}
-                  title={`${item.artist} — ${item.track}`}
-                  hasAudio
-                  variant="player"
-                  className="aspect-[9/16] rounded-2xl border border-white/10 sm:rounded-3xl"
-                />
-              ))}
+            <p className="mt-8 text-xs font-medium uppercase tracking-[0.14em] text-white/55">
+              {AUDIO_REACTIVE_RELEASES.length} Canvases · Spotify Preview
+            </p>
+
+            <div className="relative mt-4">
+              <div
+                ref={releasesSliderRef}
+                onScroll={updateSliderButtons}
+                className="flex gap-4 overflow-x-auto pb-2 snap-x snap-mandatory scroll-smooth sm:gap-5 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+              >
+                {AUDIO_REACTIVE_RELEASES.map((item) => (
+                  <div
+                    key={item.badge}
+                    className="w-[76%] shrink-0 snap-start sm:w-[calc((100%-1.25rem)/2.25)] lg:w-[calc((100%-3.75rem)/3.35)]"
+                  >
+                    <CreativeVideoPlayer
+                      src={item.video}
+                      poster={item.poster}
+                      spotifyHud={{ artist: item.artist, track: item.track }}
+                      title={`${item.artist} — ${item.track}`}
+                      hasAudio={item.hasAudio}
+                      hideBottomDock
+                      variant={item.hasAudio ? 'player' : 'ambient'}
+                      className="aspect-[9/16] rounded-2xl border border-white/10 sm:rounded-3xl"
+                    />
+                  </div>
+                ))}
+              </div>
+
+              {canScrollPrev && (
+                <>
+                  <div
+                    aria-hidden="true"
+                    className="pointer-events-none absolute inset-y-0 left-0 w-12 bg-gradient-to-r from-[#0C1016] via-[#0C1016]/60 to-transparent sm:w-16"
+                  />
+                  <button
+                    type="button"
+                    onClick={() => scrollReleases(-1)}
+                    aria-label="Previous release visuals"
+                    className="absolute top-1/2 left-2.5 z-20 flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full border border-white/20 bg-[#0C1016]/85 text-white shadow-xl backdrop-blur-md transition-all hover:scale-105 hover:bg-white hover:text-[#0C1016] sm:left-3 sm:h-11 sm:w-11 cursor-pointer"
+                  >
+                    <ChevronLeft size={18} />
+                  </button>
+                </>
+              )}
+              {canScrollNext && (
+                <>
+                  <div
+                    aria-hidden="true"
+                    className="pointer-events-none absolute inset-y-0 right-0 w-14 bg-gradient-to-l from-[#0C1016] via-[#0C1016]/65 to-transparent sm:w-20"
+                  />
+                  <button
+                    type="button"
+                    onClick={() => scrollReleases(1)}
+                    aria-label="Next release visuals"
+                    className="absolute top-1/2 right-2.5 z-20 flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full border border-white/20 bg-[#0C1016]/85 text-white shadow-xl backdrop-blur-md transition-all hover:scale-105 hover:bg-white hover:text-[#0C1016] sm:right-3 sm:h-11 sm:w-11 cursor-pointer"
+                  >
+                    <ChevronRight size={18} />
+                  </button>
+                </>
+              )}
+            </div>
+
+            <div className="mt-4 flex items-center justify-center gap-2">
+              {[0, 1, 2].map((dotIdx) => {
+                const activeDot = Math.min(2, Math.round(sliderProgress * 2));
+                const isActive = activeDot === dotIdx;
+                return (
+                  <button
+                    key={dotIdx}
+                    type="button"
+                    onClick={() => scrollToPage(dotIdx, 3)}
+                    aria-label={`Jump to release group ${dotIdx + 1}`}
+                    className={`h-1.5 rounded-full transition-all duration-300 cursor-pointer ${
+                      isActive ? 'w-8 bg-white' : 'w-2 bg-white/25 hover:bg-white/45'
+                    }`}
+                  />
+                );
+              })}
             </div>
 
             <div className="mt-8 border-t border-white/15 pt-6 flex items-start gap-3.5">
@@ -287,11 +429,13 @@ export const CreativeLab: React.FC<CreativeLabProps> = ({ onBackHome }) => {
                 aria-hidden="true"
               />
               <p className="max-w-3xl text-sm leading-relaxed text-white/80 sm:text-[15px]">
-                Python audio-envelope extraction driving Blender 5.3 Cycles OptiX
-                animations frame-by-frame for Evil Grimace (<em>J&apos;attends La Pluie</em>),
-                SUMMIT (DE) (<em>YESTERDAY</em>), Remon Verhoeve (<em>Real Deal</em>), and
-                FNCH (<em>Forever Was a Lie</em>). Unmute via the player controls to
-                hear the drop synchronization.
+                Python audio-envelope &amp; kick extraction driving Blender 5.3 Cycles
+                OptiX animations frame-by-frame for César Almena (<em>Shake the Party</em>),
+                USH (<em>Azkaban</em>), Bárbara Lago (<em>Too Fast For Love</em>), David
+                Meiser, Evil Grimace (<em>J&apos;attends La Pluie</em>), SUMMIT (DE) (
+                <em>YESTERDAY</em>), Remon Verhoeve (<em>Real Deal</em>), and FNCH (
+                <em>Forever Was a Lie</em>). Unmute via the player controls to hear
+                the drop synchronization.
               </p>
             </div>
           </article>
